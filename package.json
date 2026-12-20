@@ -1,0 +1,59 @@
+{
+  "name": "@zerger/dsh-session-new-tab",
+  "version": "1.0.0",
+  "description": "Open an existing DSH session in a separate browser tab through the native session context menu",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "license": "MIT",
+  "author": "zerger324",
+  "repository": { "type": "git", "url": "git+https://github.com/zerger324/dsh-session-new-tab.git" },
+  "homepage": "https://github.com/zerger324/dsh-session-new-tab#readme",
+  "bugs": { "url": "https://github.com/zerger324/dsh-session-new-tab/issues" },
+  "keywords": ["dsh", "deepseek-harness", "plugin", "session", "browser-tab"],
+  "engines": { "node": ">=24.9.0" },
+  "publishConfig": { "access": "public" },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-context-menu": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-api-session-controller": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-api-workspace-controller": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-workspace": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-locale": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-rc.1"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  }
+}

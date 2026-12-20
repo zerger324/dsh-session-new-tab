@@ -1,0 +1,3 @@
+- insert:
+    - id: agent-mda-session-new-tab
+      name: '@zerger/dsh-session-new-tab'

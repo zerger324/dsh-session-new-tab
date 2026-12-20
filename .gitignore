@@ -1,0 +1,8 @@
+lib/
+.artifacts/
+node_modules/
+.env
+.env.*
+.npmrc
+*.log
+/session-new-tab-readiness.md
