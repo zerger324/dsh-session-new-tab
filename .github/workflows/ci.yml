@@ -20,3 +20,4 @@ jobs:
           name: plugin-package
           path: .artifacts/zerger-dsh-session-new-tab-*.tgz
           if-no-files-found: error
+          include-hidden-files: true
